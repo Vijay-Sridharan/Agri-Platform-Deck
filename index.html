@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIC World — Investor Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --green: #1B4332;
+    --green-light: #2D6A4F;
+    --green-pale: #D8F3DC;
+    --ivory: #F5F0E8;
+    --ivory-dark: #EDE8DE;
+    --amber: #E07B39;
+    --amber-light: #F4A261;
+    --amber-pale: #FFF3E8;
+    --slate: #4A5568;
+    --slate-light: #718096;
+    --slate-dark: #2D3748;
+    --white: #FFFFFF;
+    --red-corridor: #C0392B;
+    --amber-corridor: #E07B39;
+    --green-corridor: #1B4332;
+    --red-pale: #FDECEA;
+    --font-head: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--slate-dark); }
+  body { font-family: var(--font-body); color: var(--slate); }
+
+  /* ===== SLIDE ENGINE ===== */
+  #deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(24px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  /* ===== SLIDE CONTENT ANIMATION ===== */
+  .slide.active .slide-inner { animation: fadeUp 0.5s ease 0.1s both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== GLOBAL LAYOUT ===== */
+  .slide-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 48px 64px 28px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* ===== FOOTER ===== */
+  .slide-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px 18px;
+    flex-shrink: 0;
+    z-index: 2;
+    position: relative;
+  }
+  .act-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+  .slide-counter {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--slate-light);
+    letter-spacing: 1px;
+  }
+
+  /* ===== NAVIGATION ===== */
+  #nav {
+    position: fixed;
+    bottom: 28px;
+    right: 64px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+  }
+  .nav-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--slate-light);
+    background: rgba(245,240,232,0.9);
+    color: var(--slate-dark);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+  }
+  .nav-btn:hover { background: var(--green); color: var(--ivory); border-color: var(--green); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:disabled:hover { background: rgba(245,240,232,0.9); color: var(--slate-dark); border-color: var(--slate-light); }
+
+  /* ===== TOC BUTTON ===== */
+  #toc-btn {
+    position: fixed;
+    top: 24px;
+    left: 64px;
+    z-index: 100;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  #toc-btn:hover { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ===== DECORATIVE LINE ===== */
+  .rule { width: 48px; height: 3px; background: var(--amber); margin-bottom: 20px; border-radius: 2px; }
+  .rule-thin { width: 100%; height: 1px; background: var(--ivory-dark); margin: 16px 0; }
+
+  /* ===== HEADLINE ===== */
+  .headline {
+    font-family: var(--font-head);
+    font-size: clamp(26px, 3.2vw, 44px);
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1.15;
+    max-width: 820px;
+    margin-bottom: 32px;
+  }
+  .headline em { font-style: italic; color: var(--amber); }
+
+  /* ===== BULLETS ===== */
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+  .bullets li {
+    font-size: clamp(12px, 1.3vw, 15px);
+    line-height: 1.55;
+    color: var(--slate);
+    padding-left: 20px;
+    position: relative;
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+  }
+
+  /* ===== KEY STAT BOX ===== */
+  .stat-box {
+    margin-top: auto;
+    padding: 18px 28px;
+    background: var(--green);
+    border-radius: 6px;
+    color: var(--ivory);
+    max-width: 680px;
+    position: relative;
+  }
+  .stat-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-family: var(--font-head);
+    font-size: clamp(15px, 2vw, 22px);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.2;
+  }
+
+  /* ===== INLINE STAT ===== */
+  .big-number {
+    font-family: var(--font-head);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+
+  /* ===== COLUMNS ===== */
+  .cols { display: grid; gap: 24px; flex: 1; }
+  .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .col-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    border-top: 4px solid var(--green);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .col-card.amber-top { border-top-color: var(--amber); }
+  .col-card.red-top { border-top-color: var(--red-corridor); }
+  .col-card h3 {
+    font-family: var(--font-head);
+    font-size: clamp(13px, 1.4vw, 16px);
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .col-card h3.amber { color: var(--amber); }
+  .col-card h3.red { color: var(--red-corridor); }
+  .col-card .sub { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--slate-light); margin-bottom: 6px; }
+  .col-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .col-card ul li { font-size: clamp(10px, 1.1vw, 12px); line-height: 1.5; color: var(--slate); padding-left: 12px; position: relative; }
+  .col-card ul li::before { content: '–'; position: absolute; left: 0; color: var(--slate-light); }
+  .needs { color: var(--amber) !important; font-weight: 600; }
+
+  /* ===== BG TEXTURE ===== */
+  .bg-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231B4332' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ===== LOGO MARK ===== */
+  .logo-mark {
+    position: absolute;
+    top: 32px;
+    right: 64px;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    opacity: 0.5;
+  }
+  .logo-mark span { color: var(--amber); }
+
+  /* ===== GREEN BG SLIDE ===== */
+  .slide-green { background: var(--green); }
+  .slide-green .slide-inner { color: var(--ivory); }
+  .slide-green .headline { color: var(--ivory); }
+  .slide-green .bullets li { color: var(--ivory-dark); }
+  .slide-green .act-label { color: rgba(245,240,232,0.4); }
+  .slide-green .slide-counter { color: rgba(245,240,232,0.4); }
+  .slide-green .stat-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+  .slide-green .rule-thin { background: rgba(255,255,255,0.1); }
+
+  /* ===== TABLE ===== */
+  .opco-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(9px, 1vw, 11px);
+    flex: 1;
+  }
+  .opco-table th {
+    background: var(--green);
+    color: var(--ivory);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .opco-table th:first-child { background: var(--slate-dark); }
+  .opco-table th.declining { background: var(--red-corridor); }
+  .opco-table th.volatile { background: var(--amber); color: var(--green); }
+  .opco-table th.emerging { background: var(--green); }
+  .opco-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--ivory-dark);
+    color: var(--slate);
+    line-height: 1.4;
+    vertical-align: top;
+  }
+  .opco-table td:first-child {
+    font-weight: 600;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--slate-dark);
+    background: rgba(0,0,0,0.02);
+    white-space: nowrap;
+  }
+  .opco-table tr:nth-child(even) td { background: rgba(0,0,0,0.01); }
+  .opco-table tr:nth-child(even) td:first-child { background: rgba(0,0,0,0.03); }
+  .opco-table .first-opco {
+    background: var(--amber-pale) !important;
+    font-weight: 600;
+    color: var(--slate-dark);
+  }
+  .first-opco-tag {
+    display: inline-block;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--amber);
+    color: var(--white);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ===== FLYWHEEL ===== */
+  .flywheel-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  /* ===== FLOW DIAGRAM ===== */
+  .flow-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    flex: 1;
+    margin-top: 12px;
+  }
+  .flow-step {
+    flex: 1;
+    background: var(--white);
+    border-radius: 6px;
+    padding: 16px 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 3px solid var(--green);
+  }
+  .flow-step + .flow-step { margin-left: 12px; }
+  .flow-step::after {
+    content: '→';
+    position: absolute;
+    right: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--amber);
+    font-weight: 700;
+    z-index: 5;
+  }
+  .flow-step:last-child::after { display: none; }
+  .step-num {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .step-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+  }
+  .step-desc {
+    font-size: clamp(9px, 1vw, 11px);
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  /* ===== PROOF CARDS ===== */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .proof-col h3 {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .proof-col.built h3 { background: var(--green); color: var(--ivory); }
+  .proof-col.notbuilt h3 { background: var(--ivory-dark); color: var(--slate-dark); }
+  .proof-item {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--green);
+  }
+  .proof-item.notbuilt-item { border-left-color: var(--slate-light); }
+  .proof-item .pi-cat {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .proof-item p {
+    font-size: clamp(9px, 1.05vw, 11px);
+    color: var(--slate);
+    line-height: 1.5;
+  }
+
+  /* ===== TOC SLIDE (SLIDE 0) ===== */
+  .toc-slide {
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .toc-header {
+    padding: 48px 64px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .toc-header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 900;
+    color: var(--ivory);
+    line-height: 1.05;
+  }
+  .toc-header h1 span { color: var(--amber); }
+  .toc-header p {
+    font-size: clamp(12px, 1.3vw, 15px);
+    color: rgba(245,240,232,0.6);
+    margin-top: 10px;
+  }
+  .toc-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .toc-act {
+    background: rgba(27,67,50,0.85);
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid transparent;
+  }
+  .toc-act:hover { background: rgba(224,123,57,0.2); border-color: var(--amber); }
+  .toc-act-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .toc-act-title {
+    font-family: var(--font-head);
+    font-size: clamp(12px, 1.3vw, 15px);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.25;
+  }
+  .toc-slides-list {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .toc-slide-item {
+    font-size: 9px;
+    color: rgba(245,240,232,0.5);
+    cursor: pointer;
+    transition: color 0.15s;
+    padding: 1px 0;
+    border: none;
+    background: none;
+    text-align: left;
+    font-family: var(--font-body);
+  }
+  .toc-slide-item:hover { color: var(--amber); }
+  .toc-footer {
+    padding: 16px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .toc-logo {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ivory);
+  }
+  .toc-logo span { color: var(--amber); }
+  .start-btn {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--amber);
+    color: var(--ivory);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .start-btn:hover { background: var(--amber-light); }
+
+  /* ===== PYRAMID VISUAL ===== */
+  .pyramid-wrap { display: flex; gap: 40px; align-items: flex-end; margin: 16px 0; }
+  .pyramid-item { display: flex; flex-direction: column; align-items: center; }
+  .pyramid-item .label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--slate-light); margin-bottom: 8px; text-align: center; }
+  .pyramid-svg { display: block; }
+
+  /* ===== INCOME BAR ===== */
+  .income-stack { margin: 12px 0 0; max-width: 680px; }
+  .income-bar { display: flex; height: 52px; border-radius: 6px; overflow: hidden; }
+  .income-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    padding: 4px;
+    line-height: 1.2;
+    transition: flex 0.3s;
+  }
+  .income-legends { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--slate); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* ===== MAP VISUAL ===== */
+  .map-zones { display: flex; gap: 14px; margin-top: 8px; }
+  .zone-card {
+    flex: 1;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zone-card.declining { background: rgba(192,57,43,0.08); border: 1.5px solid var(--red-corridor); }
+  .zone-card.volatile { background: rgba(224,123,57,0.08); border: 1.5px solid var(--amber); }
+  .zone-card.emerging { background: rgba(27,67,50,0.08); border: 1.5px solid var(--green); }
+  .zone-tag {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    width: fit-content;
+  }
+  .zone-tag.d { background: var(--red-corridor); color: white; }
+  .zone-tag.v { background: var(--amber); color: white; }
+  .zone-tag.e { background: var(--green); color: var(--ivory); }
+  .zone-card h4 { font-family: var(--font-head); font-size: clamp(12px,1.3vw,15px); font-weight: 700; margin-top: 2px; }
+  .zone-card h4.d { color: var(--red-corridor); }
+  .zone-card h4.v { color: var(--amber); }
+  .zone-card h4.e { color: var(--green); }
+  .zone-card p { font-size: clamp(9px,1vw,11px); color: var(--slate); line-height: 1.5; }
+
+  /* ===== 2x2 MATRIX ===== */
+  .matrix-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; max-width: 560px; }
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .matrix-cell {
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .matrix-cell h5 { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .matrix-cell p { font-size: 11px; color: var(--slate); line-height: 1.4; }
+  .cell-wrong { background: rgba(192,57,43,0.07); border: 1px solid var(--red-corridor); }
+  .cell-wrong h5 { color: var(--red-corridor); }
+  .cell-right { background: rgba(27,67,50,0.07); border: 1px solid var(--green); }
+  .cell-right h5 { color: var(--green); }
+  .matrix-axis-x, .matrix-axis-y {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+
+  /* ===== THEORY OF CHANGE METRICS ===== */
+  .toc-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: auto;
+  }
+  .toc-metric {
+    padding: 16px 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc-metric.econ { background: var(--green); }
+  .toc-metric.climate { background: var(--amber); }
+  .toc-metric .m-label { font-size: 8px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .toc-metric .m-val { font-family: var(--font-head); font-size: clamp(12px,1.4vw,16px); font-weight: 700; color: white; line-height: 1.3; }
+
+  /* ===== ASK SLIDE ===== */
+  .ask-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+  .ask-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 3px solid var(--green);
+  }
+  .ask-card.not { border-top-color: var(--slate-light); }
+  .ask-card h3 {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .ask-card.not h3 { color: var(--slate-light); }
+  .ask-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .ask-card ul li { font-size: clamp(10px,1.05vw,12px); color: var(--slate); line-height: 1.5; padding-left: 14px; position: relative; }
+  .ask-card ul li::before { content: '—'; position: absolute; left: 0; color: var(--slate-light); font-size: 10px; }
+
+  /* ===== FINAL SLIDE ===== */
+  .final-points { display: flex; flex-direction: column; gap: 20px; flex: 1; justify-content: center; }
+  .final-point { display: flex; gap: 24px; align-items: flex-start; }
+  .final-num {
+    font-family: var(--font-head);
+    font-size: clamp(36px,5vw,64px);
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 80px;
+  }
+  .final-content h3 {
+    font-family: var(--font-head);
+    font-size: clamp(15px,1.8vw,22px);
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .final-content p { font-size: clamp(11px,1.15vw,13px); color: var(--slate); line-height: 1.6; }
+
+  .final-cta {
+    font-family: var(--font-head);
+    font-size: clamp(18px,2.5vw,32px);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--amber);
+    text-align: center;
+    padding: 20px 0 8px;
+    border-top: 1px solid var(--ivory-dark);
+    margin-top: 12px;
+  }
+
+  /* ===== FLYWHEEL SVG ===== */
+  #flywheel-svg { max-width: 380px; width: 100%; }
+
+  /* ===== RESPONSIVE ADJUSTMENTS ===== */
+  @media (max-height: 700px) {
+    .slide-inner { padding: 28px 48px 16px; }
+    .slide-footer { padding: 0 48px 12px; }
+    #toc-btn { left: 48px; }
+    #nav { right: 48px; bottom: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ===== SLIDE 0: TABLE OF CONTENTS ===== -->
+  <div class="slide active" id="slide-0">
+    <div class="bg-texture"></div>
+    <div class="toc-slide" style="height:100%;display:flex;flex-direction:column;position:relative;z-index:2;">
+      <div class="toc-header">
+        <h1>EPIC <span>World</span></h1>
+        <p>Investor Pitch Deck · Confidential · 2024–2025</p>
+      </div>
+      <div class="toc-grid">
+        <div class="toc-act" onclick="goToSlide(1)">
+          <div class="toc-act-num">Act I</div>
+          <div class="toc-act-title">Who We Are &amp; Who We Serve</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(1)">01 — EPIC World: The Unseen Middle</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(2)">02 — The Agri Household</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(3)">
+          <div class="toc-act-num">Act II</div>
+          <div class="toc-act-title">The Crisis</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(3)">03 — India's Agricultural Map Redrawn</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(4)">04 — Three Corridors, Three Crises</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(5)">05 — The Ecosystem is Blind</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(6)">
+          <div class="toc-act-num">Act III</div>
+          <div class="toc-act-title">Why It Remains Unsolved</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(6)">06 — Traditional Capital Fails</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(7)">07 — Only a Platform Can Solve This</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(8)">
+          <div class="toc-act-num">Act IV</div>
+          <div class="toc-act-title">The Platform</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(8)">08 — Platform Architecture</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(9)">09 — The Centralised Layer</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(10)">10 — The Decentralised Layer</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(11)">
+          <div class="toc-act-num">Act V</div>
+          <div class="toc-act-title">Theory of Change</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(11)">11 — Moving 25 Million Households</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(12)">
+          <div class="toc-act-num">Act VI</div>
+          <div class="toc-act-title">Proof of Execution</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(12)">12 — What We've Built in 24 Months</button>
+          </div>
+        </div>
+        <div class="toc-act" onclick="goToSlide(13)">
+          <div class="toc-act-num">Act VII</div>
+          <div class="toc-act-title">The Ask</div>
+          <div class="toc-slides-list">
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(13)">13 — The Capital Partnership</button>
+            <button class="toc-slide-item" onclick="event.stopPropagation();goToSlide(14)">14 — Why Now. Why Us.</button>
+          </div>
+        </div>
+        <div class="toc-act" style="cursor:default;background:rgba(27,67,50,0.5);">
+          <div class="toc-act-num" style="opacity:0.4;">EPIC World</div>
+          <div class="toc-act-title" style="opacity:0.5;font-size:13px;">Intelligence-led. Corridor-specific. Platform-scale.</div>
+          <div style="margin-top:auto;font-size:10px;color:rgba(245,240,232,0.35);line-height:1.5;">250M Entrepreneurial Households · $10T Core Transaction Value · 100M Farming Households</div>
+        </div>
+      </div>
+      <div class="toc-footer">
+        <div class="toc-logo">EPIC <span>World</span></div>
+        <button class="start-btn" onclick="goToSlide(1)">Begin Presentation →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 1 ===== -->
+  <div class="slide" id="slide-1">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">The Bottom of the Pyramid is obsolete.<br><em>Meet the Unseen Middle.</em></div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div>
+          <ul class="bullets">
+            <li>250 million entrepreneurial households in India — aspirational, multi-income, economically active.</li>
+            <li><strong>$10 trillion</strong> in Core Transaction Value (CTV) — the true measure of this segment's economic weight.</li>
+            <li>86% operate multiple simultaneous income streams — these are economic agents, not subsistence units.</li>
+            <li>Mainstream institutions are structurally misbuilt for this segment: wrong risk models, wrong distribution, wrong products.</li>
+            <li>EPIC World builds specialist companies, ground-up, for phygital realities — combining data intelligence with physical distribution.</li>
+          </ul>
+          <div class="stat-box" style="margin-top:24px;">
+            <div class="stat-label">Key Statistic</div>
+            <div class="stat-value">$10T CTV &nbsp;·&nbsp; 250M Households &nbsp;·&nbsp; 86% Multi-Income</div>
+          </div>
+        </div>
+        
+        <div style="display:flex;flex-direction:column;gap:12px;justify-content:flex-start;padding-top:4px;">
+          <!-- Pyramid evolution -->
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);margin-bottom:4px;">The Conceptual Shift</div>
+          <div style="display:flex;gap:20px;align-items:flex-end;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate-light);font-weight:600;">BOP 2004</div>
+              <svg width="120" height="110" viewBox="0 0 120 110">
+                <polygon points="60,8 108,102 12,102" fill="#C0392B" opacity="0.15"/>
+                <polygon points="60,8 108,102 12,102" fill="none" stroke="#C0392B" stroke-width="1.5"/>
+                <text x="60" y="58" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#C0392B" font-weight="600">Subsistence</text>
+                <text x="60" y="72" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#888">4 Billion poor</text>
+              </svg>
+            </div>
+            <div style="font-size:24px;color:var(--amber);font-weight:700;padding-bottom:40px;">→</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate-light);font-weight:600;">Unseen Middle 2024</div>
+              <svg width="140" height="110" viewBox="0 0 140 110">
+                <!-- Truncated trapezoid -->
+                <polygon points="70,8 125,102 15,102" fill="var(--green)" opacity="0.08"/>
+                <polygon points="70,8 125,102 15,102" fill="none" stroke="var(--green)" stroke-width="1.5"/>
+                <line x1="30" y1="62" x2="110" y2="62" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4,3"/>
+                <text x="70" y="44" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="var(--slate-light)">Elite &amp; Middle Class</text>
+                <text x="70" y="80" text-anchor="middle" font-family="Fraunces,serif" font-size="10" fill="var(--green)" font-weight="700">UNSEEN MIDDLE</text>
+                <text x="70" y="92" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--amber)">250M EH · $10T CTV</text>
+              </svg>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;">
+            <div style="background:var(--green);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--amber);line-height:1;">250M</div>
+              <div style="font-size:8px;color:rgba(245,240,232,0.7);margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Households</div>
+            </div>
+            <div style="background:var(--amber);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:white;line-height:1;">$10T</div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.8);margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Core Trans. Value</div>
+            </div>
+            <div style="background:var(--slate-dark);border-radius:6px;padding:12px;text-align:center;">
+              <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--amber);line-height:1;">86%</div>
+              <div style="font-size:8px;color:rgba(245,240,232,0.6);margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Multi-income</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT I — WHO WE ARE AND WHO WE SERVE</div>
+      <div class="slide-counter">1 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 2 ===== -->
+  <div class="slide" id="slide-2">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">India's farming households have already diversified.<br><em>The platform serves their whole economic life.</em></div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <ul class="bullets">
+            <li>~100M+ small and marginal farming households (SMFHs) are the platform's primary constituency.</li>
+            <li>60–70% of SMFH income now comes from non-farm sources: livestock, off-farm labour, micro-enterprise.</li>
+            <li>Farming provides identity and the anchor asset (land) — but not the majority of income.</li>
+            <li>Interventions that improve only crop yield miss most of the household's economic life.</li>
+            <li>A single climate shock can cascade simultaneously across all income streams — compounding vulnerability.</li>
+          </ul>
+          <div class="stat-box" style="margin-top:24px;">
+            <div class="stat-label">Key Statistic</div>
+            <div class="stat-value">60–70% of farm household income is <em style="color:var(--amber);">non-farm</em></div>
+          </div>
+        </div>
+        
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:4px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);">A Representative SMFH Income Stack</div>
+          
+          <!-- Income bar -->
+          <div class="income-stack">
+            <div class="income-bar" style="height:64px;">
+              <div class="income-seg" style="flex:1.8;background:#2D6A4F;color:white;">Crop<br>Income<br><span style="font-size:11px;">~30%</span></div>
+              <div class="income-seg" style="flex:1.5;background:#52B788;color:white;">Livestock<br><span style="font-size:11px;">~22%</span></div>
+              <div class="income-seg" style="flex:1.6;background:var(--amber);color:white;">Off-Farm<br>Wage<br><span style="font-size:11px;">~25%</span></div>
+              <div class="income-seg" style="flex:1.5;background:var(--amber-light);color:white;">Micro-<br>Enterprise<br><span style="font-size:11px;">~23%</span></div>
+            </div>
+            <div class="income-legends">
+              <div class="legend-item"><div class="legend-dot" style="background:#2D6A4F;"></div>Crop Income</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#52B788;"></div>Livestock</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--amber);"></div>Off-Farm Wage</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--amber-light);"></div>Micro-Enterprise</div>
+            </div>
+          </div>
+          
+          <div class="rule-thin"></div>
+          
+          <div style="background:var(--amber-pale);border:1.5px solid var(--amber);border-radius:8px;padding:16px 18px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">The Climate Cascade Risk</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div style="background:white;border-radius:5px;padding:8px 12px;font-size:10px;color:var(--slate);border-left:3px solid var(--red-corridor);">Crop failure →</div>
+              <div style="background:white;border-radius:5px;padding:8px 12px;font-size:10px;color:var(--slate);border-left:3px solid var(--red-corridor);">Livestock stress →</div>
+              <div style="background:white;border-radius:5px;padding:8px 12px;font-size:10px;color:var(--slate);border-left:3px solid var(--red-corridor);">Lost wage work →</div>
+              <div style="background:white;border-radius:5px;padding:8px 12px;font-size:10px;color:var(--slate);border-left:3px solid var(--red-corridor);">Enterprise failure</div>
+            </div>
+            <div style="margin-top:10px;font-size:10px;color:var(--slate);font-style:italic;">One shock, four simultaneous income losses. Single-instrument solutions cannot address this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT I — WHO WE ARE AND WHO WE SERVE</div>
+      <div class="slide-counter">2 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 3 ===== -->
+  <div class="slide" id="slide-3">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">Five structural forces are redrawing India's agricultural map — <em>permanently.</em></div>
+      
+      <div class="map-zones" style="flex:1;align-items:stretch;">
+        <div class="zone-card declining">
+          <div class="zone-tag d">Declining</div>
+          <h4 class="d">Groundwater Depletion</h4>
+          <p>CGWB-classified "Over-Exploited" districts are shedding production permanently. Aquifer loss is economically irreversible at a 10–15yr horizon.</p>
+        </div>
+        <div class="zone-card volatile">
+          <div class="zone-tag v">Volatile</div>
+          <h4 class="v">Mega-Infrastructure Dependency</h4>
+          <p>Kaleshwaram LIS triggered a <strong>5.5× rice production explosion</strong> in Telangana — and created a new, fragile form of climate-irrigation co-dependency.</p>
+        </div>
+        <div class="zone-card declining" style="border-color:var(--slate-light);background:rgba(74,85,104,0.05);">
+          <div class="zone-tag" style="background:var(--slate);color:white;">Structural</div>
+          <h4 style="color:var(--slate-dark);">MSP as Spatial Allocator</h4>
+          <p>Where procurement is dense, farmers grow MSP crops regardless of ecological fit. Where thin, they abandon. Policy geography → crop geography.</p>
+        </div>
+        <div class="zone-card declining">
+          <div class="zone-tag d">Contracting</div>
+          <h4 class="d">Coastal Retreat</h4>
+          <p>Saltwater intrusion in the Godavari delta permanently contracts cultivable land. Converted to aquaculture, it cannot revert to agriculture.</p>
+        </div>
+        <div class="zone-card emerging">
+          <div class="zone-tag e">Emerging</div>
+          <h4 class="e">Economic Substitution</h4>
+          <p>Maharashtra farmers voluntarily abandoning coarse cereals for horticulture at 4–8× gross margins. Aspirational shift — but fragile without market infrastructure.</p>
+        </div>
+      </div>
+      
+      <div class="stat-box" style="margin-top:16px;">
+        <div class="stat-label">Key Statistic</div>
+        <div class="stat-value">5.5× — Rice production growth in Telangana in 8 years (KLIS effect)</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT II — THE CRISIS</div>
+      <div class="slide-counter">3 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 4 ===== -->
+  <div class="slide" id="slide-4">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:16px;">
+      <div class="rule"></div>
+      <div class="headline" style="font-size:clamp(20px,2.6vw,36px);">Same geography, same crop — completely different farmer crisis.<br><em>The ecosystem responds identically to all three.</em></div>
+      
+      <div class="cols cols-3" style="flex:1;gap:16px;">
+        <div class="col-card red-top">
+          <div class="sub" style="color:var(--red-corridor);">Declining</div>
+          <h3 class="red">Mahendragarh, Haryana</h3>
+          <ul>
+            <li>Production CAGR: –17.1% | Yield CAGR: +0.7% → area abandonment, not yield failure</li>
+            <li>Water table at 60–80m depth; pumping cost now exceeds MSP wheat return</li>
+          </ul>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:4px;">Farmer Gets</div>
+          <div style="font-size:10px;color:var(--slate);line-height:1.5;">Wheat input credit calibrated to production that no longer exists</div>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px;">Farmer Needs</div>
+          <div style="font-size:10px;color:var(--green);font-weight:600;line-height:1.5;">Transition finance · reskilling · climate-resilient crops</div>
+        </div>
+        
+        <div class="col-card amber-top">
+          <div class="sub" style="color:var(--amber);">Volatile</div>
+          <h3 class="amber">Siddipet, Telangana</h3>
+          <ul>
+            <li>Rice production grew 5.5× on KLIS water — but KLIS is weather–electricity co-dependent</li>
+            <li>A season of delivery disruption strands the entire input investment: binary feast-or-famine</li>
+          </ul>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:4px;">Farmer Gets</div>
+          <div style="font-size:10px;color:var(--slate);line-height:1.5;">PMFBY rainfall insurance — irrelevant when risk driver is irrigation delivery</div>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px;">Farmer Needs</div>
+          <div style="font-size:10px;color:var(--green);font-weight:600;line-height:1.5;">Parametric insurance tied to KLIS water delivery, not rainfall</div>
+        </div>
+        
+        <div class="col-card">
+          <div class="sub" style="color:var(--green);">Emerging</div>
+          <h3>Ujjain / Dhar, MP</h3>
+          <ul>
+            <li>All 8 top wheat emerging corridors in India are in MP — a production revolution invisible to capital markets</li>
+            <li>Soybean–Wheat double-crop rotation is the economic engine; formal credit hasn't followed the shift</li>
+          </ul>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:4px;">Farmer Gets</div>
+          <div style="font-size:10px;color:var(--slate);line-height:1.5;">Thin formal credit, mandi-dependent pricing, no forward contracts</div>
+          <div class="rule-thin"></div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px;">Farmer Needs</div>
+          <div style="font-size:10px;color:var(--green);font-weight:600;line-height:1.5;">Working capital · storage · market linkage · forward contracts</div>
+        </div>
+      </div>
+      
+      <div class="stat-box" style="margin-top:12px;max-width:100%;">
+        <div class="stat-label">Key Statistic</div>
+        <div class="stat-value">261,814 district-year-crop observations — and no bank, insurer, or agri-tech has built this analysis</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT II — THE CRISIS</div>
+      <div class="slide-counter">4 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 5 ===== -->
+  <div class="slide" id="slide-5">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">No one can see the shift. <em>Capital punishes the wrong corridors and starves the right ones.</em></div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div>
+          <ul class="bullets">
+            <li>Input companies still supply wheat seeds to districts that have been abandoning wheat for 5 years.</li>
+            <li>Insurers price PMFBY in Telangana on rainfall data — while actual risk is KLIS delivery disruption.</li>
+            <li>When stress hits Punjab or Vidarbha, lenders apply a sector-wide haircut — MP's new wheat belt suffers alongside distressed corridors.</li>
+            <li>Formal credit maps follow historical production — not the 5-year-forward production signal visible in the data today.</li>
+            <li>Root cause: without intelligence, capital cannot distinguish stressed corridors from emerging ones.</li>
+          </ul>
+          <div class="stat-box" style="margin-top:20px;">
+            <div class="stat-label">Root Cause</div>
+            <div class="stat-value">The intelligence vacuum is the root cause of the capital misallocation problem</div>
+          </div>
+        </div>
+        
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);">Capital Misallocation Matrix</div>
+          
+          <!-- 2x2 matrix -->
+          <div style="position:relative;margin-top:4px;">
+            <!-- Y-axis label -->
+            <div style="position:absolute;left:-32px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate-light);white-space:nowrap;">Production Momentum →</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;">
+              <div style="border-radius:8px;padding:16px;background:rgba(192,57,43,0.08);border:1.5px solid var(--red-corridor);">
+                <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:6px;">WRONG ✗</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--slate-dark);margin-bottom:4px;">High Capital → Declining</div>
+                <div style="font-size:10px;color:var(--slate);line-height:1.4;">Mahendragarh, Vidarbha — capital floods in as production collapses</div>
+              </div>
+              <div style="border-radius:8px;padding:16px;background:rgba(27,67,50,0.06);border:1.5px solid var(--green);">
+                <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">IDEAL ✓</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--slate-dark);margin-bottom:4px;">High Capital → Emerging</div>
+                <div style="font-size:10px;color:var(--slate);line-height:1.4;">What EPIC enables — capital follows the production signal</div>
+              </div>
+              <div style="border-radius:8px;padding:16px;background:rgba(192,57,43,0.08);border:1.5px solid var(--red-corridor);">
+                <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:6px;">WRONG ✗</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--slate-dark);margin-bottom:4px;">Low Capital → Emerging</div>
+                <div style="font-size:10px;color:var(--slate);line-height:1.4;">Ujjain / Dhar MP — production revolution starved of capital</div>
+              </div>
+              <div style="border-radius:8px;padding:16px;background:rgba(74,85,104,0.06);border:1.5px solid var(--slate-light);">
+                <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate-light);margin-bottom:6px;">ACCEPTABLE</div>
+                <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--slate-dark);margin-bottom:4px;">Low Capital → Declining</div>
+                <div style="font-size:10px;color:var(--slate);line-height:1.4;">Exit capital from declining corridors — but must reinvest in emerging</div>
+              </div>
+            </div>
+            <div style="text-align:center;font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate-light);margin-top:8px;">← Capital Flow →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT II — THE CRISIS</div>
+      <div class="slide-counter">5 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 6 ===== -->
+  <div class="slide" id="slide-6">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:16px;">
+      <div class="rule"></div>
+      <div class="headline">VC, PE, and development finance each fail in a <em>distinct, structural way.</em></div>
+      
+      <div class="cols cols-3" style="flex:1;gap:16px;">
+        <div class="col-card red-top">
+          <h3 class="red">Venture Capital</h3>
+          <ul>
+            <li>Requires binary disruption logic and 5–7yr exit — this market demands 10–15yr trust-building.</li>
+            <li>Winner-take-all framing misreads a segment defined by resilience and diversification.</li>
+            <li>Exit pressure creates cap-table discontinuity at exactly the wrong moment.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(192,57,43,0.06);border-radius:5px;padding:10px 12px;border-left:3px solid var(--red-corridor);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--red-corridor);margin-bottom:4px;">Structural Failure</div>
+            <div style="font-size:10px;color:var(--slate);line-height:1.5;">Wrong time horizon. Wrong exit logic. Wrong segment model.</div>
+          </div>
+        </div>
+        
+        <div class="col-card amber-top">
+          <h3 class="amber">Private Equity</h3>
+          <ul>
+            <li>Requires de-risked EBITDA — this segment carries a long J-curve before compounding begins.</li>
+            <li>Minority stake (15–20%) cannot embed farmer income outcomes into governance.</li>
+            <li>EBITDA-first exits before the impact compounds.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(224,123,57,0.06);border-radius:5px;padding:10px 12px;border-left:3px solid var(--amber);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--amber);margin-bottom:4px;">Structural Failure</div>
+            <div style="font-size:10px;color:var(--slate);line-height:1.5;">Minority stake, EBITDA focus, misaligned exit timing.</div>
+          </div>
+        </div>
+        
+        <div class="col-card">
+          <h3>Development Finance</h3>
+          <div style="font-size:9px;color:var(--slate-light);margin-bottom:4px;">MFI / NABARD / SFB</div>
+          <ul>
+            <li>Built for credit delivery, not comprehensive household outcomes.</li>
+            <li>Single instrument (debt) — cannot deploy equity or grant capital where needed.</li>
+            <li>Geography-agnostic: follows historical credit maps, not emerging corridors.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(27,67,50,0.05);border-radius:5px;padding:10px 12px;border-left:3px solid var(--green);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:4px;">Structural Failure</div>
+            <div style="font-size:10px;color:var(--slate);line-height:1.5;">Debt-only, geography-blind, outcome-measurement absent.</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-box" style="margin-top:12px;max-width:100%;">
+        <div class="stat-label">The Gap</div>
+        <div class="stat-value">Patient equity + outcome measurement + controlling stakes + instrument flexibility. This combination does not exist at scale in Indian agri today.</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT III — WHY IT REMAINS UNSOLVED</div>
+      <div class="slide-counter">6 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 7 ===== -->
+  <div class="slide" id="slide-7">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:16px;">
+      <div class="rule"></div>
+      <div class="headline">The platform is not a structural preference —<br><em>it is the only architecture that works.</em></div>
+      
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;">
+        <!-- Header row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);padding:6px 12px;background:var(--ivory-dark);border-radius:4px;">Problem Characteristic</div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red-corridor);padding:6px 12px;background:rgba(192,57,43,0.06);border-radius:4px;">Why Point Solutions Fail</div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);padding:6px 12px;background:rgba(27,67,50,0.06);border-radius:4px;">How the Platform Solves It</div>
+        </div>
+        
+        <!-- Row 1 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;">
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--slate-light);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--slate-light);margin-bottom:6px;">Intelligence</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Requires breadth across corridors, crops, income streams simultaneously.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--red-corridor);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:6px;">Failure Mode</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">A single-product company sees only its own intersection — blind to everything else.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--green);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">Platform Solution</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Platform aggregates signals across all corridors — intelligence layer is only valuable at platform scale.</div>
+          </div>
+        </div>
+        
+        <!-- Row 2 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;">
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--slate-light);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--slate-light);margin-bottom:6px;">Capital</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Requires instrument flexibility across all three corridor types simultaneously.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--red-corridor);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:6px;">Failure Mode</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">No single-instrument fund can serve all three corridor types with the right tool at the right time.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--green);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">Platform Solution</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Blended capital function shifts between grant, concessional debt, and equity as corridors evolve.</div>
+          </div>
+        </div>
+        
+        <!-- Row 3 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;">
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--slate-light);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--slate-light);margin-bottom:6px;">Trust</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Cannot be rebuilt from zero by each new market entrant — costs 3–5 years per company.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--red-corridor);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red-corridor);margin-bottom:6px;">Failure Mode</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Each standalone company spends 3–5 years on trust before spending on product delivery.</div>
+          </div>
+          <div style="background:var(--white);border-radius:8px;padding:18px;border-left:4px solid var(--green);">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">Platform Solution</div>
+            <div style="font-size:clamp(10px,1.1vw,12px);color:var(--slate);line-height:1.5;">Platform trust transfers to every new OpCo at launch — structurally lowering farmer CAC.</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stat-box" style="margin-top:12px;max-width:100%;">
+        <div class="stat-label">Key Insight</div>
+        <div class="stat-value">Fix the intelligence layer → capital allocation can be fundamentally rerouted</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT III — WHY IT REMAINS UNSOLVED</div>
+      <div class="slide-counter">7 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 8 ===== -->
+  <div class="slide" id="slide-8">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">One centralised core. Multiple specialist OpCos.<br><em>One compounding flywheel.</em></div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;">
+        <div>
+          <ul class="bullets">
+            <li><strong>Centralised layer:</strong> Intelligence (corridor data + deployment decisions) + Capital (blended finance allocation) + Brand (thought leadership + institutional credibility).</li>
+            <li><strong>Decentralised layer:</strong> specialist OpCos, each majority-owned, each built for one gap in one corridor type.</li>
+            <li>Intelligence guides capital → capital enables OpCo build-out → OpCos generate farmer data → data enriches intelligence: a compounding flywheel.</li>
+            <li>Each OpCo is independently viable — the platform's value-add is structural, not operational.</li>
+            <li>Majority ownership in each OpCo ensures outcome measurement is governance, not reporting.</li>
+          </ul>
+          <div class="stat-box" style="margin-top:20px;">
+            <div class="stat-label">Platform Logic</div>
+            <div class="stat-value">The flywheel compounds with each new OpCo and each new corridor entered</div>
+          </div>
+        </div>
+        
+        <!-- Flywheel diagram -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px;">
+          <svg id="flywheel-svg" viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Center circle -->
+            <circle cx="190" cy="170" r="52" fill="var(--green)" opacity="0.9"/>
+            <text x="190" y="162" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="var(--ivory)">EPIC</text>
+            <text x="190" y="178" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="var(--amber)">Platform</text>
+            
+            <!-- Flywheel nodes -->
+            <!-- Top: Intelligence -->
+            <ellipse cx="190" cy="46" rx="72" ry="28" fill="var(--green)" opacity="0.85"/>
+            <text x="190" y="41" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="var(--ivory)">EPIC</text>
+            <text x="190" y="55" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="var(--amber)">Intelligence</text>
+            
+            <!-- Right: Capital Allocation -->
+            <ellipse cx="326" cy="170" rx="46" ry="28" fill="var(--slate-dark)" opacity="0.85"/>
+            <text x="326" y="165" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="var(--ivory)">Capital</text>
+            <text x="326" y="178" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="var(--amber)">Allocation</text>
+            
+            <!-- Bottom: OpCo Execution -->
+            <ellipse cx="190" cy="294" rx="72" ry="28" fill="var(--amber)" opacity="0.9"/>
+            <text x="190" y="289" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="white">OpCo</text>
+            <text x="190" y="302" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="white">Execution</text>
+            
+            <!-- Left: Farmer Data -->
+            <ellipse cx="54" cy="170" rx="46" ry="28" fill="var(--slate-dark)" opacity="0.85"/>
+            <text x="54" y="165" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="var(--ivory)">Farmer</text>
+            <text x="54" y="178" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="var(--amber)">Data</text>
+            
+            <!-- Arrows -->
+            <!-- Top → Right -->
+            <path d="M 255 58 Q 310 90 314 145" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrowAmber)"/>
+            <!-- Right → Bottom -->
+            <path d="M 318 196 Q 305 255 258 276" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrowAmber)"/>
+            <!-- Bottom → Left -->
+            <path d="M 122 282 Q 72 258 68 198" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrowAmber)"/>
+            <!-- Left → Top -->
+            <path d="M 62 143 Q 80 88 122 64" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrowAmber)"/>
+            
+            <defs>
+              <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M 0 0 L 6 3 L 0 6 Z" fill="var(--amber)"/>
+              </marker>
+            </defs>
+            
+            <!-- Corridor labels outside -->
+            <text x="8" y="310" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--red-corridor)" font-weight="700">DECLINING</text>
+            <text x="8" y="322" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--red-corridor)">corridors feed in</text>
+            
+            <text x="278" y="310" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--amber)" font-weight="700">VOLATILE</text>
+            <text x="278" y="322" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--amber)">corridors feed in</text>
+            
+            <text x="148" y="340" font-family="DM Sans,sans-serif" font-size="7.5" fill="var(--green)" font-weight="700">EMERGING corridors feed in</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT IV — THE PLATFORM</div>
+      <div class="slide-counter">8 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 9 ===== -->
+  <div class="slide" id="slide-9">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:16px;">
+      <div class="rule"></div>
+      <div class="headline">Three mutually reinforcing capabilities — each one addresses a <em>specific ecosystem failure.</em></div>
+      
+      <div class="cols cols-3" style="flex:1;gap:16px;">
+        <div class="col-card">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:2px;">Addresses: Intelligence Vacuum</div>
+          <h3>EPIC Intelligence</h3>
+          <ul>
+            <li>Ingests: district production data (DES), groundwater (CGWB), weather (IMD), MSP procurement (FCI/NAFED), market prices.</li>
+            <li>Produces: corridor classification, location risk profiles, capital deployment signals.</li>
+            <li>Proprietary: <strong>261,814</strong> district-year-crop observations across 9 crops, 2015–2024.</li>
+            <li>Converts the intelligence vacuum into a structural competitive moat for every OpCo.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(27,67,50,0.06);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;font-weight:700;color:var(--green);">→ Structural Moat</div>
+          </div>
+        </div>
+        
+        <div class="col-card amber-top">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:2px;">Addresses: Instrument Mismatch</div>
+          <h3 class="amber">Capital Stack</h3>
+          <ul>
+            <li>Access across debt, equity, and grant pools simultaneously.</li>
+            <li>Blended finance sequencing: grant for pilots → concessional debt for scale → equity for growth.</li>
+            <li>Enables all three corridor types to be served with the right instrument at the right stage.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(224,123,57,0.06);border-radius:6px;padding:12px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:9px;background:var(--green);color:white;border-radius:3px;padding:2px 8px;font-weight:600;">GRANT</span>
+              <span style="font-size:9px;color:var(--slate-light);">→</span>
+              <span style="font-size:9px;background:var(--slate-dark);color:white;border-radius:3px;padding:2px 8px;font-weight:600;">CONC. DEBT</span>
+              <span style="font-size:9px;color:var(--slate-light);">→</span>
+              <span style="font-size:9px;background:var(--amber);color:white;border-radius:3px;padding:2px 8px;font-weight:600;">EQUITY</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-card">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:2px;">Addresses: Trust Deficit</div>
+          <h3>Brand Stack</h3>
+          <ul>
+            <li><strong>EPIC Opportunity Report:</strong> authoritative voice on EH economics in India.</li>
+            <li><strong>Research partnerships:</strong> Temasek, VISA Foundation — institutional credibility that transfers to every OpCo.</li>
+            <li><strong>Advisory talent:</strong> sector-specific domain experts embedded in the platform.</li>
+            <li>Every OpCo launches with inherited credibility — structural CAC reduction.</li>
+          </ul>
+          <div style="margin-top:auto;background:rgba(27,67,50,0.06);border-radius:6px;padding:12px;">
+            <div style="font-size:10px;font-weight:700;color:var(--green);">→ Inherited Trust</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT IV — THE PLATFORM</div>
+      <div class="slide-counter">9 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 10 ===== -->
+  <div class="slide" id="slide-10">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:12px;">
+      <div class="rule"></div>
+      <div class="headline" style="font-size:clamp(20px,2.5vw,34px);margin-bottom:20px;">Focused, measurable, independently viable —<br><em>one gap, one corridor, one company.</em></div>
+      
+      <div style="flex:1;overflow:auto;">
+        <table class="opco-table">
+          <thead>
+            <tr>
+              <th style="width:120px;">Product Area</th>
+              <th class="declining">Declining Corridors<br><span style="font-weight:400;opacity:0.8;font-size:8px;">e.g. Mahendragarh</span></th>
+              <th class="volatile">Volatile Corridors<br><span style="font-weight:400;opacity:0.8;font-size:8px;">e.g. Siddipet</span></th>
+              <th class="emerging">Emerging Corridors<br><span style="font-weight:400;opacity:0.8;font-size:8px;">e.g. Ujjain / Dhar</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Credit / Lending</td>
+              <td>Transition finance for livelihood shift</td>
+              <td>Working capital with climate-linked terms</td>
+              <td class="first-opco">First formal credit into new production zones <span class="first-opco-tag">First OpCo</span></td>
+            </tr>
+            <tr>
+              <td>Insurance</td>
+              <td>Crop exit and transition cover</td>
+              <td class="first-opco">Parametric insurance tied to KLIS delivery <span class="first-opco-tag">First OpCo</span></td>
+              <td>Index insurance for new crop entrants</td>
+            </tr>
+            <tr>
+              <td>Market Linkage</td>
+              <td>Allied product markets (dairy, millets)</td>
+              <td>Offtake certainty to reduce volatility exposure</td>
+              <td>Forward contracts for new corridor crops</td>
+            </tr>
+            <tr>
+              <td>Micro-Infrastructure</td>
+              <td>Water-efficient infra for transition crops</td>
+              <td>Storage to prevent forced harvest selling</td>
+              <td>Post-harvest infra in infrastructure-thin corridors</td>
+            </tr>
+            <tr>
+              <td>Advisory / Reskilling</td>
+              <td>Livelihood transition reskilling programmes</td>
+              <td>Climate-resilient agronomy advisory</td>
+              <td>New crop and rotation advisory</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:9px;color:var(--slate-light);font-style:italic;max-width:600px;line-height:1.5;">
+          Platform sequences OpCo launches based on EPIC Intelligence signals — highest impact, highest capital efficiency, most underserved.
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span class="first-opco-tag" style="font-size:9px;">First OpCo</span>
+          <span style="font-size:9px;color:var(--slate-light);">= Priority launch target</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT IV — THE PLATFORM</div>
+      <div class="slide-counter">10 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 11 ===== -->
+  <div class="slide" id="slide-11">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner">
+      <div class="rule"></div>
+      <div class="headline">A specific causal chain. Two measurable outcomes. <em>No ambiguity.</em></div>
+      
+      <div class="flow-steps" style="flex:1;align-items:stretch;">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Classify</div>
+          <div class="step-desc">EPIC Intelligence classifies household by corridor type + primary vulnerability.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Allocate</div>
+          <div class="step-desc">Platform allocates right OpCo + right capital instrument to the household profile.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Deliver</div>
+          <div class="step-desc">OpCo delivers specific intervention: credit / insurance / market linkage / advisory.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Adopt</div>
+          <div class="step-desc">Household adopts intervention → measurable behaviour change occurs.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">05</div>
+          <div class="step-title">Measure</div>
+          <div class="step-desc">Net farm income uplift vs. baseline measured annually at household level.</div>
+        </div>
+        <div class="flow-step" style="border-top-color:var(--amber);">
+          <div class="step-num" style="color:var(--green);">06</div>
+          <div class="step-title" style="color:var(--amber);">Track</div>
+          <div class="step-desc">Climate-resilient practice adoption tracked separately (≥2 practices/season, CGIAR framework).</div>
+        </div>
+      </div>
+      
+      <div class="toc-metrics" style="margin-top:16px;">
+        <div class="toc-metric econ">
+          <div class="m-label">Economic Outcome</div>
+          <div class="m-val">Net farm income uplift (INR/household/year) vs. baseline</div>
+        </div>
+        <div class="toc-metric climate">
+          <div class="m-label">Climate Outcome</div>
+          <div class="m-val">% households practising ≥2 climate-resilient farming practices</div>
+        </div>
+      </div>
+      
+      <div style="margin-top:10px;font-size:9px;color:var(--slate-light);font-style:italic;">
+        The platform builds adaptive capacity — so the next corridor migration is survivable. This is adaptation infrastructure, not risk management.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT V — THEORY OF CHANGE</div>
+      <div class="slide-counter">11 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 12 ===== -->
+  <div class="slide" id="slide-12">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:12px;">
+      <div class="rule"></div>
+      <div class="headline" style="margin-bottom:20px;">The centralised platform layer is built.<br><em>The operating stack activation is the ask.</em></div>
+      
+      <div class="proof-grid" style="flex:1;">
+        <div class="proof-col built">
+          <h3>✓ BUILT</h3>
+          
+          <div class="proof-item">
+            <div class="pi-cat">Intelligence</div>
+            <p>EPIC Intelligence product operational — district-level corridor classification, 9 crops, 2015–2024.</p>
+          </div>
+          <div class="proof-item">
+            <div class="pi-cat">Intelligence · Data</div>
+            <p>Project Saturn: 261,814 district-year-crop observations — analytical capability demonstrated.</p>
+          </div>
+          <div class="proof-item">
+            <div class="pi-cat">Intelligence · Systems</div>
+            <p>Systems design and workflow capability to scale intelligence products across new geographies.</p>
+          </div>
+          <div class="proof-item">
+            <div class="pi-cat">Brand</div>
+            <p>EPIC Opportunity Report published — establishing thought leadership on EH economics.</p>
+          </div>
+          <div class="proof-item">
+            <div class="pi-cat">Brand · Partnerships</div>
+            <p>Research partnerships with Temasek and VISA Foundation — institutional credibility established.</p>
+          </div>
+          <div class="proof-item">
+            <div class="pi-cat">Capital</div>
+            <p>Core capital team assembled with network across DFIs, impact investors, foundations, and commercial debt pools.</p>
+          </div>
+        </div>
+        
+        <div class="proof-col notbuilt">
+          <h3>○ NOT YET BUILT (honest)</h3>
+          
+          <div class="proof-item notbuilt-item">
+            <div class="pi-cat" style="color:var(--slate-light);">Operating Stack</div>
+            <p>No OpCos launched yet. First OpCo selection is intelligence-guided and pending capital deployment.</p>
+          </div>
+          <div class="proof-item notbuilt-item">
+            <div class="pi-cat" style="color:var(--slate-light);">Farmer-Level Data</div>
+            <p>Intelligence demonstrated at district level. Household-level data is generated through OpCo deployment — it follows capital, not precedes it.</p>
+          </div>
+          <div class="proof-item notbuilt-item">
+            <div class="pi-cat" style="color:var(--slate-light);">Track Record · Outcomes</div>
+            <p>Proof of concept is in architecture and team. Outcome data on income uplift follows first OpCo launch.</p>
+          </div>
+          
+          <div style="margin-top:auto;">
+            <div class="stat-box">
+              <div class="stat-label">Honest Signal</div>
+              <div class="stat-value">The "not yet built" list is as important as the built list. Capital funds exactly this gap.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT VI — PROOF OF EXECUTION</div>
+      <div class="slide-counter">12 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 13 ===== -->
+  <div class="slide" id="slide-13">
+    <div class="bg-texture"></div>
+    <div class="logo-mark">EPIC <span>World</span></div>
+    <div class="slide-inner" style="padding-bottom:12px;">
+      <div class="rule"></div>
+      <div class="headline" style="font-size:clamp(20px,2.4vw,32px);margin-bottom:16px;">Patient. Outcome-linked. Majority-stake. <em>A 10–15 year commitment to move 25 million households.</em></div>
+      
+      <div class="ask-grid" style="flex:1;gap:12px;">
+        <div class="ask-card">
+          <h3>What We Are Asking For</h3>
+          <ul>
+            <li><strong>[X]</strong> in blended capital — grant/concessional tranche for intelligence infrastructure + patient equity for first 2 OpCos.</li>
+            <li>Use of funds: (a) EPIC Intelligence scale-up, (b) First OpCo launch — corridor + product TBC, (c) Platform team build-out.</li>
+            <li>Horizon: <strong>10–15 year capital commitment.</strong> Returns measured at years 5, 10, 15.</li>
+          </ul>
+        </div>
+        
+        <div class="ask-card">
+          <h3>What the Capital Partner Gets</h3>
+          <ul>
+            <li>Majority-stake governance aligned to farmer income + climate outcomes — not proxy metrics.</li>
+            <li>Access to EPIC Intelligence — proprietary corridor data as a live decision-making tool.</li>
+            <li>Platform architecture scaling to <strong>25M households</strong> — largest private-sector rural impact deployment in India.</li>
+          </ul>
+        </div>
+        
+        <div class="ask-card not">
+          <h3>What This Is Not</h3>
+          <ul>
+            <li>Not a minority stake with standard IRR expectations.</li>
+            <li>Not a 5–7 year fund with conventional exit rights.</li>
+            <li>Not single-instrument (debt-only or equity-only).</li>
+          </ul>
+          <div style="margin-top:auto;background:var(--ivory-dark);border-radius:5px;padding:12px;font-size:10px;color:var(--slate);line-height:1.5;font-style:italic;">
+            Partners who need these features are structurally disqualified. We are looking for capital that shares the conviction.
+          </div>
+        </div>
+      </div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div style="background:var(--green);border-radius:6px;padding:14px 18px;">
+          <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.5);margin-bottom:5px;">Impact Return Target · Economic</div>
+          <div style="font-family:'Fraunces',serif;font-size:clamp(12px,1.4vw,15px);font-weight:700;color:var(--ivory);">[X]% net farm income uplift for [Y]M households by Year 10</div>
+        </div>
+        <div style="background:var(--amber);border-radius:6px;padding:14px 18px;">
+          <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:5px;">Impact Return Target · Climate</div>
+          <div style="font-family:'Fraunces',serif;font-size:clamp(12px,1.4vw,15px);font-weight:700;color:white;">[Z]% of households practising ≥2 climate-resilient practices by Year 10</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="act-label">ACT VII — THE ASK</div>
+      <div class="slide-counter">13 / 14</div>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 14 ===== -->
+  <div class="slide slide-green" id="slide-14">
+    <div style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23F5F0E8\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');z-index:1;"></div>
+    <div class="logo-mark" style="opacity:0.3;">EPIC <span>World</span></div>
+    <div class="slide-inner" style="z-index:2;">
+      <div class="rule" style="background:var(--amber);"></div>
+      <div class="headline" style="color:var(--ivory);font-size:clamp(22px,3vw,42px);">The corridor migration is accelerating.<br><em style="color:var(--amber);">The first-mover window is open — but not indefinitely.</em></div>
+      
+      <div class="final-points">
+        <div class="final-point">
+          <div class="final-num">01</div>
+          <div class="final-content">
+            <h3>Why Now</h3>
+            <p>Groundwater depletion is accelerating (CGWB data). KLIS Phase II is fully commissioned. MP's new wheat belt is capital-constrained today. The window to enter emerging corridors as a first-mover closes as commercial capital follows the production signal — typically with a 5–7 year lag.</p>
+          </div>
+        </div>
+        
+        <div class="final-point">
+          <div class="final-num">02</div>
+          <div class="final-content">
+            <h3>Why Us</h3>
+            <p>EPIC World is the only entity that has built the intelligence infrastructure to see this shift, the capital network to deploy against it, and the brand credibility to operate at platform scale. No competitor holds all three simultaneously.</p>
+          </div>
+        </div>
+        
+        <div class="final-point">
+          <div class="final-num">03</div>
+          <div class="final-content">
+            <h3>The Invitation</h3>
+            <p>We are looking for two to three capital partners who share our conviction that serving 25 million farming households with intelligence-led, corridor-specific interventions is both the right thing to do and a generational investment opportunity.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="final-cta" style="border-top-color:rgba(245,240,232,0.15);">
+        "The map has already changed. We built the tools to read it."
+      </div>
+    </div>
+    <div class="slide-footer" style="z-index:2;">
+      <div class="act-label">ACT VII — THE ASK</div>
+      <div class="slide-counter" style="color:rgba(245,240,232,0.4);">14 / 14</div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<button id="toc-btn" onclick="goToSlide(0)">☰ Contents</button>
+
+<div id="nav">
+  <button class="nav-btn" id="btn-prev" onclick="prevSlide()" title="Previous">←</button>
+  <button class="nav-btn" id="btn-next" onclick="nextSlide()" title="Next">→</button>
+</div>
+
+<script>
+  const TOTAL = 15; // 0..14 (15 slides including TOC)
+  let current = 0;
+
+  function goToSlide(n) {
+    document.getElementById('slide-' + current).classList.remove('active');
+    current = Math.max(0, Math.min(TOTAL - 1, n));
+    document.getElementById('slide-' + current).classList.add('active');
+    updateNav();
+  }
+
+  function nextSlide() { if (current < TOTAL - 1) goToSlide(current + 1); }
+  function prevSlide() { if (current > 0) goToSlide(current - 1); }
+
+  function updateNav() {
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').disabled = current === TOTAL - 1;
+    document.getElementById('toc-btn').style.display = current === 0 ? 'none' : '';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+    if (e.key === 'Escape') goToSlide(0);
+  });
+
+  updateNav();
+</script>
+
+</body>
+</html>
